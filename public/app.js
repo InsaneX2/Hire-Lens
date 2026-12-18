@@ -202,25 +202,6 @@ const heroGetStartedBtn = document.getElementById("hero-get-started-btn");
 const heroDemoBtn = document.getElementById("hero-demo-btn");
 const bottomGetStartedBtn = document.getElementById("bottom-get-started-btn");
 const brandHomeBtn = document.getElementById("brand-home-btn");
-const themeToggleBtn = document.getElementById("theme-toggle-btn");
-const themeIconMoon = document.getElementById("theme-icon-moon");
-const themeIconSun = document.getElementById("theme-icon-sun");
-
-// Light / Dark Theme Toggle (icon-only in top-right corner; in-memory only)
-function applyTheme(isDark) {
-  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-  if (themeToggleBtn) {
-    themeToggleBtn.setAttribute("aria-pressed", String(isDark));
-    themeToggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-  }
-  if (themeIconMoon) themeIconMoon.classList.toggle("hidden", isDark);
-  if (themeIconSun) themeIconSun.classList.toggle("hidden", !isDark);
-}
-
-themeToggleBtn?.addEventListener("click", () => {
-  const isCurrentlyDark = document.documentElement.getAttribute("data-theme") === "dark";
-  applyTheme(!isCurrentlyDark);
-});
 
 // Scanner Tabs & Inputs
 const tabText = document.getElementById("tab-text");
