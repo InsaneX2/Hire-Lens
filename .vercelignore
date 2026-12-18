@@ -1,0 +1,10 @@
+docs/
+*.pdf
+node_modules/
+.git/
+.vercel/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

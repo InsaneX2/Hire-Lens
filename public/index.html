@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Internship &amp; Job Verifier — Team Innovexa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="output.css" />
+</head>
+<body class="bg-paper text-ink min-h-screen flex flex-col">
+  <!-- Top Indian Tricolor Accent Bar -->
+  <div class="w-full h-1.5 grid grid-cols-3" aria-hidden="true">
+    <div class="bg-[#FF9933]"></div>
+    <div class="bg-white border-b border-hairline"></div>
+    <div class="bg-[#138808]"></div>
+  </div>
+
+  <!-- Icon-Only Light / Dark Toggle pinned to absolute top-right corner -->
+  <button
+    type="button"
+    id="theme-toggle-btn"
+    aria-pressed="false"
+    aria-label="Switch to dark mode"
+    title="Switch Light / Dark Mode"
+    class="fixed top-3.5 right-3.5 z-50 inline-flex items-center justify-center w-8 h-8 text-ink bg-white border border-hairline rounded-sm hover:border-[#138808] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+  >
+    <svg id="theme-icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+    <svg id="theme-icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" />
+      <line x1="12" y1="1" x2="12" y2="3" />
+      <line x1="12" y1="21" x2="12" y2="23" />
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+      <line x1="1" y1="12" x2="3" y2="12" />
+      <line x1="21" y1="12" x2="23" y2="12" />
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+    </svg>
+  </button>
+
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#138808] focus:text-white focus:text-sm focus:font-semibold focus:rounded-sm"
+  >
+    Skip to main content
+  </a>
+
+  <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-9 pr-14 sm:pr-14 py-5 flex-1">
+    <!-- Top Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-7 border-b border-hairline">
+      <div class="flex items-baseline flex-wrap gap-3">
+        <button
+          type="button"
+          id="brand-home-btn"
+          class="font-script text-[30px] font-bold text-indiaGreen-dark leading-none hover:opacity-80 focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-opacity"
+        >
+          Team Innovexa
+        </button>
+        <span class="font-mono text-slateMuted text-base" aria-hidden="true">/</span>
+        <h1 class="font-serif text-[23px] font-semibold tracking-tight text-ink m-0">
+          Fake Internship &amp; Job Verifier
+        </h1>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-3">
+        <nav id="home-nav" class="hidden md:flex items-center gap-5 mr-2 text-sm font-medium text-slateMuted" aria-label="Primary Navigation">
+          <a href="#engine-section" class="hover:text-indiaGreen-dark focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors">4-Layer Engine</a>
+          <a href="#resources-section" class="hover:text-indiaGreen-dark focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors">Official Portals</a>
+          <a href="#faq-section" class="hover:text-indiaGreen-dark focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors">FAQs</a>
+        </nav>
+
+        <button
+          type="button"
+          id="back-home-btn"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium text-ink bg-white border border-hairline rounded-sm hover:border-[#138808] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Overview &amp; FAQs
+        </button>
+
+        <div
+          id="engine-status"
+          class="inline-flex items-center gap-2 font-mono text-xs text-ink px-2.5 py-1.5 bg-white border border-hairline rounded-sm"
+          aria-live="polite"
+        >
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-[#138808]" aria-hidden="true"></span>
+          <span id="status-text">Engine Ready &bull; Deterministic Mode</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="main-content" tabindex="-1">
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: HOME / OVERVIEW PORTAL                                        -->
+      <!-- ===================================================================== -->
+      <div id="home-view" class="space-y-10">
+        <!-- Hero Panel -->
+        <section class="bg-white border border-hairline border-t-4 border-t-[#FF9933] rounded-sm p-8 lg:p-10" aria-labelledby="hero-heading">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-5">
+              <span class="inline-block font-mono text-[11px] font-semibold uppercase tracking-widest text-saffron-dark">
+                Forensic Portal &bull; Zero Login &bull; Rule-Based Checks
+              </span>
+              <h2 id="hero-heading" class="font-serif text-3xl sm:text-[40px] font-semibold tracking-tight text-ink leading-[1.15]">
+                Deterministic Internship &amp; Job Offer Verification.
+              </h2>
+              <p class="text-base text-slateMuted max-w-2xl leading-relaxed">
+                Audit suspicious offer letters, PDFs, or email/message links using four deterministic checks:
+                domain registration age via RDAP, live DNS MX/A records, URL shortener &amp; phishing-path inspection,
+                Indian CIN/GSTIN format validation, and upfront fee or personal UPI traps.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  id="hero-get-started-btn"
+                  class="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white bg-[#138808] border border-[#138808] rounded-sm hover:bg-[#0E6606] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                  Get Started &mdash; Open Offer Scanner
+                </button>
+                <button
+                  type="button"
+                  id="hero-demo-btn"
+                  class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-ink bg-saffron-tint border border-saffron-border rounded-sm hover:border-[#FF9933] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+                >
+                  Load Illustrative Scam Example
+                </button>
+              </div>
+              <p class="text-xs text-slateMuted">
+                Independent educational prototype by Team Innovexa (S.I.T. Sitamarhi). Not affiliated with any government agency or listed company.
+              </p>
+            </div>
+
+            <!-- Quick Telemetry Summary -->
+            <div class="lg:col-span-4 border border-hairline rounded-sm bg-paper divide-y divide-neutral-300">
+              <div class="p-4 flex items-baseline justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-slateMuted">Audit Layers</span>
+                <span class="font-mono text-xl font-semibold tabular-nums text-ink">04</span>
+              </div>
+              <div class="p-4 flex items-baseline justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-slateMuted">Input Modes</span>
+                <span class="font-mono text-sm font-semibold text-ink">Text / Link / PDF</span>
+              </div>
+              <div class="p-4 flex items-baseline justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-slateMuted">Data Storage</span>
+                <span class="font-mono text-xs font-semibold text-indiaGreen-dark bg-indiaGreen-tint border border-indiaGreen-border px-2 py-0.5 rounded-sm">IN-MEMORY ONLY</span>
+              </div>
+              <div class="p-4 flex items-baseline justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-slateMuted">Cookies &amp; Analytics</span>
+                <span class="font-mono text-sm font-medium text-ink">None (0 Trackers)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4-Layer Engine Breakdown -->
+        <section id="engine-section" class="space-y-4" aria-labelledby="engine-heading">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-saffron-dark font-semibold">Methodology</span>
+              <h3 id="engine-heading" class="font-serif text-2xl font-semibold text-ink">How the 4-Layer Forensic Engine Works</h3>
+            </div>
+            <span class="font-mono text-xs text-slateMuted">Verifiable Rules &amp; Live Lookups</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <article class="bg-white border border-hairline border-t-2 border-t-[#FF9933] rounded-sm p-6 space-y-2.5">
+              <span class="font-mono text-xs font-semibold text-saffron-dark">LAYER 01</span>
+              <h4 class="font-serif text-lg font-semibold text-ink">Domain &amp; Link Forensics</h4>
+              <p class="text-sm text-slateMuted leading-relaxed">
+                Queries <code class="font-mono text-xs bg-paper px-1 py-0.5 border border-hairline rounded-sm">rdap.org</code> for domain age, checks DNS <code class="font-mono text-xs bg-paper px-1 py-0.5 border border-hairline rounded-sm">MX + A</code> records, and flags URL shorteners, raw IP links, and domain mismatches.
+              </p>
+            </article>
+
+            <article class="bg-white border border-hairline border-t-2 border-t-[#138808] rounded-sm p-6 space-y-2.5">
+              <span class="font-mono text-xs font-semibold text-indiaGreen-dark">LAYER 02</span>
+              <h4 class="font-serif text-lg font-semibold text-ink">Company Identity</h4>
+              <p class="text-sm text-slateMuted leading-relaxed">
+                Scans offer text and PDFs for Indian Corporate Identification Numbers (CIN) and 15-digit GSTINs, validating structure and state codes (<code class="font-mono text-xs bg-paper px-1 py-0.5 border border-hairline rounded-sm">01–38</code>).
+              </p>
+            </article>
+
+            <article class="bg-white border border-hairline border-t-2 border-t-[#FF9933] rounded-sm p-6 space-y-2.5">
+              <span class="font-mono text-xs font-semibold text-saffron-dark">LAYER 03</span>
+              <h4 class="font-serif text-lg font-semibold text-ink">Fee &amp; UPI Trap Scanner</h4>
+              <p class="text-sm text-slateMuted leading-relaxed">
+                Detects upfront registration/training fees, personal UPI handles (<code class="font-mono text-xs bg-paper px-1 py-0.5 border border-hairline rounded-sm">@ybl</code>, <code class="font-mono text-xs bg-paper px-1 py-0.5 border border-hairline rounded-sm">@okaxis</code>, <code class="font-mono text-xs bg-paper px-1 py-0.5 border border-hairline rounded-sm">@paytm</code>), and 24-hour urgency coercion.
+              </p>
+            </article>
+
+            <article class="bg-white border border-hairline border-t-2 border-t-[#138808] rounded-sm p-6 space-y-2.5">
+              <span class="font-mono text-xs font-semibold text-indiaGreen-dark">LAYER 04</span>
+              <h4 class="font-serif text-lg font-semibold text-ink">Plain Trust Score</h4>
+              <p class="text-sm text-slateMuted leading-relaxed">
+                Starts at 100 and subtracts rule-based penalties: <strong>80–100</strong> Verified Format, <strong>45–79</strong> Suspicious (Verify Manually), and <strong>0–44</strong> High-Risk Scam.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Official Verification & Reporting Resources -->
+        <section id="resources-section" class="bg-white border border-hairline rounded-sm p-8 lg:p-10 space-y-5" aria-labelledby="resources-heading">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-indiaGreen-dark font-semibold">External Government Portals</span>
+            <h3 id="resources-heading" class="font-serif text-2xl font-semibold text-ink">Official Verification &amp; Reporting Portals</h3>
+            <p class="text-xs text-slateMuted mt-1">External links open in a new tab. Team Innovexa is not affiliated with these portals.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a
+              href="https://cybercrime.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-start justify-between gap-4 p-4 bg-paper border border-hairline rounded-sm hover:border-[#138808] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+            >
+              <div>
+                <h4 class="text-sm font-semibold text-ink group-hover:underline">National Cyber Crime Reporting Portal</h4>
+                <p class="text-xs text-slateMuted mt-1">Report fake internship scams, fraudulent UPI payments, or call National Helpline 1930.</p>
+                <span class="inline-block font-mono text-[11px] text-indiaGreen-dark font-semibold mt-2">cybercrime.gov.in &rarr;</span>
+              </div>
+            </a>
+
+            <a
+              href="https://www.mca.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-start justify-between gap-4 p-4 bg-paper border border-hairline rounded-sm hover:border-[#138808] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+            >
+              <div>
+                <h4 class="text-sm font-semibold text-ink group-hover:underline">Ministry of Corporate Affairs (MCA Master Data)</h4>
+                <p class="text-xs text-slateMuted mt-1">Cross-verify an Indian company's 21-character CIN, incorporation date, and active status.</p>
+                <span class="inline-block font-mono text-[11px] text-indiaGreen-dark font-semibold mt-2">mca.gov.in &rarr;</span>
+              </div>
+            </a>
+
+            <a
+              href="https://services.gst.gov.in/services/searchtp"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-start justify-between gap-4 p-4 bg-paper border border-hairline rounded-sm hover:border-[#138808] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+            >
+              <div>
+                <h4 class="text-sm font-semibold text-ink group-hover:underline">GSTIN Taxpayer Search</h4>
+                <p class="text-xs text-slateMuted mt-1">Validate a 15-digit GSTIN found on an offer letter against official taxpayer records.</p>
+                <span class="inline-block font-mono text-[11px] text-indiaGreen-dark font-semibold mt-2">services.gst.gov.in &rarr;</span>
+              </div>
+            </a>
+
+            <a
+              href="https://sancharsaathi.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-start justify-between gap-4 p-4 bg-paper border border-hairline rounded-sm hover:border-[#138808] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+            >
+              <div>
+                <h4 class="text-sm font-semibold text-ink group-hover:underline">Sanchar Saathi &mdash; Chakshu Fraud Reporting</h4>
+                <p class="text-xs text-slateMuted mt-1">Report suspected fake job WhatsApp messages, phishing links, or impersonation calls.</p>
+                <span class="inline-block font-mono text-[11px] text-indiaGreen-dark font-semibold mt-2">sancharsaathi.gov.in &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- FAQs Accordion -->
+        <section id="faq-section" class="bg-white border border-hairline rounded-sm p-8 lg:p-10 space-y-5" aria-labelledby="faq-heading">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-saffron-dark font-semibold">Documentation</span>
+            <h3 id="faq-heading" class="font-serif text-2xl font-semibold text-ink">Frequently Asked Questions</h3>
+          </div>
+
+          <div class="divide-y divide-neutral-300 border border-hairline rounded-sm">
+            <details class="group p-4" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-ink focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2">
+                <span>How does the Link-Based Verification work for emails or WhatsApp messages?</span>
+                <span class="font-mono text-xs text-slateMuted group-open:hidden" aria-hidden="true">+</span>
+                <span class="font-mono text-xs text-slateMuted hidden group-open:inline" aria-hidden="true">&minus;</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
+                Paste any URL from an email or message into the <strong>Link / URL</strong> tab (or paste the entire message). The engine inspects the destination domain's RDAP registration age, DNS MX/A records, URL shorteners (such as <code class="font-mono text-xs bg-paper px-1 border border-hairline">bit.ly</code>), raw IP links, and suspicious payment paths.
+              </p>
+            </details>
+
+            <details class="group p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-ink focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2">
+                <span>Why is this tool deterministic instead of using an AI / LLM wrapper?</span>
+                <span class="font-mono text-xs text-slateMuted group-open:hidden" aria-hidden="true">+</span>
+                <span class="font-mono text-xs text-slateMuted hidden group-open:inline" aria-hidden="true">&minus;</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
+                Every flag comes from verifiable regex rules, structural CIN/GSTIN format checks, and live RDAP/DNS lookups rather than generative text. A passing check does not guarantee an offer is genuine; always confirm directly with the employer.
+              </p>
+            </details>
+
+            <details class="group p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-ink focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2">
+                <span>Is my uploaded offer letter, link, or PDF stored on any server?</span>
+                <span class="font-mono text-xs text-slateMuted group-open:hidden" aria-hidden="true">+</span>
+                <span class="font-mono text-xs text-slateMuted hidden group-open:inline" aria-hidden="true">&minus;</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
+                No. Submitted text, links, and PDFs are processed strictly in-memory and never saved to a database or disk. Only the extracted domain name is queried against public RDAP/DNS resolvers when online.
+              </p>
+            </details>
+
+            <details class="group p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-ink focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2">
+                <span>What should I do if I already paid a registration fee via UPI?</span>
+                <span class="font-mono text-xs text-slateMuted group-open:hidden" aria-hidden="true">+</span>
+                <span class="font-mono text-xs text-slateMuted hidden group-open:inline" aria-hidden="true">&minus;</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
+                Immediately contact your bank, call <strong>1930</strong> (National Cyber Crime Helpline), and file a complaint at <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="underline text-ink">cybercrime.gov.in</a> with your UPI Transaction ID (UTR) and screenshots.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="bg-white border border-hairline border-l-4 border-l-[#138808] rounded-sm p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-ink">Ready to audit an internship or job offer?</h3>
+            <p class="text-sm text-slateMuted mt-1">Open the Forensic Scanner to test illustrative demo presets or inspect your own offer text, link, or PDF.</p>
+          </div>
+          <button
+            type="button"
+            id="bottom-get-started-btn"
+            class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#138808] border border-[#138808] rounded-sm hover:bg-[#0E6606] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+          >
+            Get Started &mdash; Open Offer Scanner
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </section>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: FORENSIC SCANNER WORKSPACE (45% / 55% Editorial Split)         -->
+      <!-- ===================================================================== -->
+      <main id="scanner-view" class="hidden grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Left Column (45% -> 5 of 12 cols) -->
+        <section class="lg:col-span-5 bg-white border border-hairline border-t-4 border-t-[#FF9933] rounded-sm p-8 lg:p-10" aria-label="Offer Input Panel">
+          <div class="pb-4 mb-6 border-b border-hairline">
+            <span class="block font-mono text-[11px] font-semibold uppercase tracking-widest text-saffron-dark mb-1">
+              01 / Evidence Intake
+            </span>
+            <h2 class="font-serif text-[22px] font-semibold tracking-tight text-ink m-0">
+              Inspect Offer Letter or Link
+            </h2>
+          </div>
+
+          <!-- 3 One-Click Demo Presets -->
+          <div class="mb-6">
+            <span class="block text-[13px] font-semibold text-ink mb-2">
+              Illustrative Demo Presets <span class="font-normal text-slateMuted">(sample data)</span>
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-label="Demo Presets">
+              <button
+                type="button"
+                class="preset-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-ink bg-paper border border-hairline rounded-sm hover:border-[#138808] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+                data-preset="legit"
+              >
+                <span class="w-2 h-2 rounded-full bg-[#138808] shrink-0" aria-hidden="true"></span>
+                Demo 1: Legit
+              </button>
+              <button
+                type="button"
+                class="preset-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-ink bg-paper border border-hairline rounded-sm hover:border-[#FF9933] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+                data-preset="suspicious"
+              >
+                <span class="w-2 h-2 rounded-full bg-[#FF9933] shrink-0" aria-hidden="true"></span>
+                Demo 2: Startup
+              </button>
+              <button
+                type="button"
+                class="preset-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-ink bg-paper border border-hairline rounded-sm hover:border-scam focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+                data-preset="scam"
+              >
+                <span class="w-2 h-2 rounded-full bg-scam shrink-0" aria-hidden="true"></span>
+                Demo 3: Scam
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Mode Tabs (Text / Link / PDF) -->
+          <div class="flex flex-wrap gap-1 border-b border-hairline mb-5" role="tablist" aria-label="Input Mode">
+            <button
+              type="button"
+              id="tab-text"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-text"
+              class="tab-btn inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold text-ink bg-white border border-hairline border-b-white rounded-t-sm -mb-px focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              Offer Text
+            </button>
+            <button
+              type="button"
+              id="tab-link"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-link"
+              tabindex="-1"
+              class="tab-btn inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-medium text-slateMuted bg-transparent border border-transparent rounded-t-sm -mb-px hover:text-ink focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+              Link / URL
+            </button>
+            <button
+              type="button"
+              id="tab-pdf"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-pdf"
+              tabindex="-1"
+              class="tab-btn inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-medium text-slateMuted bg-transparent border border-transparent rounded-t-sm -mb-px hover:text-ink focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              Offer PDF
+            </button>
+          </div>
+
+          <form id="audit-form" novalidate>
+            <!-- Text Panel -->
+            <div id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+              <label class="block text-[13px] font-semibold text-ink mb-2" for="offer-text">
+                Offer Letter, Email, or WhatsApp Message
+              </label>
+              <textarea
+                id="offer-text"
+                rows="8"
+                aria-describedby="input-error"
+                class="w-full p-3.5 text-sm leading-relaxed text-ink bg-paper border border-hairline rounded-sm focus:outline-none focus:border-[#138808] focus:bg-white transition-colors"
+                placeholder="Paste the offer text here (avoid including Aadhaar/PAN numbers). Links, emails, domains, CIN/GSTIN, and UPI handles are auto-extracted..."
+              ></textarea>
+            </div>
+
+            <!-- Link / URL Panel -->
+            <div id="panel-link" class="hidden space-y-4" role="tabpanel" aria-labelledby="tab-link">
+              <div>
+                <label class="block text-[13px] font-semibold text-ink mb-2" for="offer-url">
+                  Link Provided in Email or Message
+                </label>
+                <input
+                  type="url"
+                  id="offer-url"
+                  aria-describedby="input-error"
+                  class="w-full px-3.5 py-2.5 font-mono text-[13px] text-ink bg-paper border border-hairline rounded-sm focus:outline-none focus:border-[#138808] focus:bg-white transition-colors"
+                  placeholder="https://tcs-intern-portal.xyz/register-now"
+                  autocomplete="off"
+                />
+                <p class="mt-1.5 text-xs text-slateMuted">
+                  Inspects domain age (RDAP), DNS MX/A records, URL shorteners, raw IP links, and suspicious payment paths.
+                </p>
+              </div>
+              <div>
+                <label class="block text-[13px] font-semibold text-ink mb-1.5" for="link-context">
+                  Message Context <span class="font-normal text-slateMuted">(optional)</span>
+                </label>
+                <textarea
+                  id="link-context"
+                  rows="3"
+                  class="w-full p-3 text-sm text-ink bg-paper border border-hairline rounded-sm focus:outline-none focus:border-[#138808] focus:bg-white transition-colors"
+                  placeholder="Optional: paste the accompanying email or WhatsApp text..."
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- PDF Panel -->
+            <div id="panel-pdf" class="hidden" role="tabpanel" aria-labelledby="tab-pdf">
+              <label class="block text-[13px] font-semibold text-ink mb-2" for="pdf-file-input">
+                Offer Letter PDF (max 4 MB, text-selectable)
+              </label>
+              <div
+                id="pdf-drop-zone"
+                tabindex="0"
+                role="button"
+                aria-label="Choose or drop a PDF file (max 4 MB)"
+                class="border border-dashed border-hairline rounded-sm bg-paper px-5 py-9 text-center cursor-pointer hover:border-[#138808] hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+              >
+                <input type="file" id="pdf-file-input" accept=".pdf,application/pdf" class="sr-only" />
+                <svg class="w-7 h-7 mx-auto mb-2.5 text-slateMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <polyline points="9 15 12 12 15 15" />
+                </svg>
+                <p id="pdf-file-label" class="text-sm font-semibold text-ink mb-1">
+                  Drop offer letter .pdf here or click to browse
+                </p>
+                <p class="font-mono text-xs text-slateMuted">
+                  In-memory text extraction &bull; File is never saved
+                </p>
+              </div>
+            </div>
+
+            <!-- Optional Metadata -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4">
+              <div>
+                <label class="block text-[13px] font-semibold text-ink mb-1.5" for="sender-email">
+                  Recruiter Email <span class="font-normal text-slateMuted">(optional)</span>
+                </label>
+                <input
+                  type="email"
+                  id="sender-email"
+                  class="w-full px-3 py-2 font-mono text-[13px] text-ink bg-paper border border-hairline rounded-sm focus:outline-none focus:border-[#138808] focus:bg-white transition-colors"
+                  placeholder="hr@company.com"
+                  autocomplete="off"
+                />
+              </div>
+              <div>
+                <label class="block text-[13px] font-semibold text-ink mb-1.5" for="company-url">
+                  Company Website <span class="font-normal text-slateMuted">(optional)</span>
+                </label>
+                <input
+                  type="url"
+                  id="company-url"
+                  class="w-full px-3 py-2 font-mono text-[13px] text-ink bg-paper border border-hairline rounded-sm focus:outline-none focus:border-[#138808] focus:bg-white transition-colors"
+                  placeholder="https://company.com"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <!-- Explicit Form Consent (DPDPA 2023) -->
+            <div class="mt-4 p-3 bg-paper border border-hairline rounded-sm">
+              <label for="form-consent" class="flex items-start gap-2.5 cursor-pointer text-xs text-slateMuted leading-relaxed">
+                <input
+                  type="checkbox"
+                  id="form-consent"
+                  class="mt-0.5 w-4 h-4 accent-[#138808] rounded-sm shrink-0 focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2"
+                />
+                <span>
+                  I consent to temporary, in-memory processing of this offer text, link, or PDF for deterministic verification under the
+                  <a href="privacy.html" class="underline text-ink hover:opacity-75">Privacy Policy</a> and
+                  <a href="terms.html" class="underline text-ink hover:opacity-75">Terms &amp; Conditions</a>.
+                </span>
+              </label>
+            </div>
+
+            <!-- Inline Error -->
+            <div
+              id="input-error"
+              role="alert"
+              aria-live="assertive"
+              class="hidden mt-3.5 px-3 py-2.5 text-[13px] font-medium text-scam bg-scam-tint border border-scam-border rounded-sm"
+            ></div>
+
+            <!-- Submit Row -->
+            <div class="flex items-center gap-3 mt-5">
+              <button
+                type="submit"
+                id="run-audit-btn"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#138808] border border-[#138808] rounded-sm hover:bg-[#0E6606] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <span>Run Forensic Audit</span>
+              </button>
+              <button
+                type="button"
+                id="clear-btn"
+                class="px-4 py-3 text-[13.5px] font-medium text-ink bg-white border border-hairline rounded-sm hover:border-[#138808] focus-visible:outline-2 focus-visible:outline-[#138808] focus-visible:outline-offset-2 transition-colors"
+              >
+                Clear Form
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column (55% -> 7 of 12 cols): Audit Report Ledger -->
+        <section class="lg:col-span-7 bg-white border border-hairline border-t-4 border-t-[#138808] rounded-sm p-8 lg:p-10" aria-label="Forensic Audit Report Ledger">
+          <div class="flex items-start justify-between gap-4 pb-4 mb-6 border-b border-hairline">
+            <div>
+              <span class="block font-mono text-[11px] font-semibold uppercase tracking-widest text-indiaGreen-dark mb-1">
+                02 / Forensic Ledger
+              </span>
+              <h2 class="font-serif text-[22px] font-semibold tracking-tight text-ink m-0">
+                Deterministic Audit Report
+              </h2>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span
+                id="snapshot-badge"
+                class="hidden font-mono text-[11px] font-semibold text-saffron-dark bg-saffron-tint border border-saffron-border px-2 py-0.5 rounded-sm"
+              >
+                Cached Demo Snapshot
+              </span>
+              <span
+                id="audit-time-badge"
+                class="hidden font-mono text-xs tabular-nums text-ink bg-paper border border-hairline px-2 py-0.5 rounded-sm"
+              >
+                0 ms
+              </span>
+            </div>
+          </div>
+
+          <!-- 4-Step Scanning Indicator -->
+          <div id="scanning-indicator" class="hidden grid-cols-2 sm:grid-cols-4 gap-2 mb-5" aria-live="polite">
+            <div class="scan-step font-mono text-[11.5px] px-2.5 py-1.5 text-slateMuted bg-paper border border-hairline rounded-sm">1. Domain &amp; Link</div>
+            <div class="scan-step font-mono text-[11.5px] px-2.5 py-1.5 text-slateMuted bg-paper border border-hairline rounded-sm">2. CIN/GSTIN</div>
+            <div class="scan-step font-mono text-[11.5px] px-2.5 py-1.5 text-slateMuted bg-paper border border-hairline rounded-sm">3. Fee &amp; UPI</div>
+            <div class="scan-step font-mono text-[11.5px] px-2.5 py-1.5 text-slateMuted bg-paper border border-hairline rounded-sm">4. Trust Score</div>
+          </div>
+
+          <!-- Empty Initial State -->
+          <div id="report-empty" class="py-14 px-6 text-center border border-hairline bg-paper rounded-sm">
+            <svg class="w-8 h-8 mx-auto mb-3 text-indiaGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">Ready for Deterministic Verification</h3>
+            <p class="text-sm text-slateMuted max-w-md mx-auto">
+              Select an illustrative demo preset, paste an offer message, check a suspicious link/URL, or upload a PDF offer letter.
+            </p>
+          </div>
+
+          <!-- Populated Audit Results -->
+          <div id="report-content" class="hidden space-y-5" aria-live="polite">
+            <!-- Verdict & Trust Score Banner -->
+            <div id="verdict-banner" class="flex flex-col sm:flex-row sm:items-center gap-6 p-5 border border-hairline rounded-sm bg-paper">
+              <div id="score-divider" class="sm:pr-6 sm:border-r border-hairline shrink-0">
+                <span id="score-caption" class="block font-mono text-[11px] uppercase tracking-wider text-slateMuted">Trust Score</span>
+                <div class="flex items-baseline gap-0.5 font-mono tabular-nums">
+                  <span id="score-value" class="text-[40px] font-semibold leading-none">0</span>
+                  <span id="score-denom" class="text-sm text-slateMuted">/100</span>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="mb-2.5">
+                  <span id="verdict-pill" class="font-mono text-[13px] font-semibold tracking-wider uppercase">VERIFIED</span>
+                </div>
+                <div
+                  id="score-progressbar"
+                  role="progressbar"
+                  aria-label="Deterministic Trust Score"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  class="w-full h-2.5 bg-neutral-200 rounded-sm overflow-hidden"
+                >
+                  <div id="score-meter-fill" class="h-full w-0 rounded-sm transition-all duration-500 ease-out"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Extracted Entities Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 border border-hairline rounded-sm bg-paper divide-y sm:divide-y-0 sm:divide-x divide-neutral-300">
+              <div class="p-3 min-w-0">
+                <span class="block font-mono text-[10.5px] uppercase tracking-wider text-slateMuted mb-0.5">Domain</span>
+                <span id="ent-domain" class="block font-mono text-xs tabular-nums text-ink truncate">&mdash;</span>
+              </div>
+              <div class="p-3 min-w-0">
+                <span class="block font-mono text-[10.5px] uppercase tracking-wider text-slateMuted mb-0.5">Email</span>
+                <span id="ent-email" class="block font-mono text-xs tabular-nums text-ink truncate">&mdash;</span>
+              </div>
+              <div class="p-3 min-w-0">
+                <span class="block font-mono text-[10.5px] uppercase tracking-wider text-slateMuted mb-0.5">CIN / GSTIN</span>
+                <span id="ent-corp-id" class="block font-mono text-xs tabular-nums text-ink truncate">&mdash;</span>
+              </div>
+              <div class="p-3 min-w-0">
+                <span class="block font-mono text-[10.5px] uppercase tracking-wider text-slateMuted mb-0.5">UPI Handles</span>
+                <span id="ent-upi" class="block font-mono text-xs tabular-nums text-ink truncate">&mdash;</span>
+              </div>
+              <div class="p-3 min-w-0 col-span-2 sm:col-span-1">
+                <span class="block font-mono text-[10.5px] uppercase tracking-wider text-slateMuted mb-0.5">Links Found</span>
+                <span id="ent-links" class="block font-mono text-xs tabular-nums text-ink truncate">&mdash;</span>
+              </div>
+            </div>
+
+            <!-- 4 Forensic Check Rows -->
+            <div id="checks-list" class="border border-hairline rounded-sm divide-y divide-neutral-300" role="list" aria-label="Forensic Layer Checks">
+              <!-- Populated by app.js -->
+            </div>
+
+            <!-- 1-Line What To Do Next Box -->
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-3.5 p-4 border border-[#138808] bg-paper rounded-sm">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-indiaGreen-dark whitespace-nowrap">
+                What To Do Next
+              </span>
+              <p id="recommended-action" class="text-[13.5px] font-medium text-ink m-0"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Legal & Business Details Footer -->
+  <footer class="border-t border-hairline bg-white mt-auto">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-9 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slateMuted">
+      <div class="space-y-1">
+        <p class="font-semibold text-ink">
+          Team Innovexa &bull; Student Prototype (S.I.T. Sitamarhi Tech Fest Ideathon, Sitamarhi, Bihar, India)
+        </p>
+        <p>
+          Informational verification tool only &mdash; not legal advice or a government portal. Contact:
+          <a href="mailto:team.innovexa.sit@example.com" class="underline text-ink">team.innovexa.sit@example.com</a>
+        </p>
+      </div>
+      <nav aria-label="Legal and Policy Links" class="flex flex-wrap items-center gap-4 font-mono text-xs">
+        <a href="privacy.html" class="underline text-ink hover:opacity-75">Privacy Policy</a>
+        <a href="terms.html" class="underline text-ink hover:opacity-75">Terms &amp; Conditions</a>
+        <a href="cookies.html" class="underline text-ink hover:opacity-75">Cookie Policy (0 Cookies)</a>
+        <a href="refund.html" class="underline text-ink hover:opacity-75">Refund Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

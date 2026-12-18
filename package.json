@@ -1,0 +1,18 @@
+{
+  "name": "fake-job-verifier",
+  "version": "1.0.0",
+  "description": "Deterministic 4-layer forensic audit engine for internship and job offers (Team Innovexa).",
+  "main": "server.js",
+  "scripts": {
+    "build:css": "tailwindcss -i ./input.css -o ./public/output.css --minify",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
