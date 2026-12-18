@@ -85,14 +85,6 @@ Open `http://localhost:3000` in your browser.
 
 ---
 
-## Deploy to Vercel
-
-1. Push this repository to GitHub.
-2. Import the repository in **Vercel** and click **Deploy**.
-3. To connect a custom domain (e.g., `ola.cv`), go to **Settings → Domains** in Vercel and add the `A` / `CNAME` DNS records provided in your domain registrar's DNS panel.
-
----
-
 ## Disclaimer
 
 This tool is an independent **educational student prototype** by **Team Innovexa** and provides deterministic, informational risk indicators only. It is not legal advice, not affiliated with any government agency, and a high score does not guarantee an offer is genuine. Always verify offers independently before sharing personal documents or paying fees.
